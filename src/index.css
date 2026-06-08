@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 24% 97%;
+    --foreground: 222 28% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 28% 10%;
+    --primary: 214 72% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 18% 92%;
+    --secondary-foreground: 222 20% 22%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 12% 43%;
+    --accent: 202 78% 95%;
+    --accent-foreground: 204 75% 28%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 58% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 88% 48%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 22% 88%;
+    --input: 214 22% 88%;
+    --ring: 214 72% 42%;
+    --radius: 0.65rem;
+    --font-heading: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sidebar-background: 222 28% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 214 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 20% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 222 20% 16%;
+    --sidebar-ring: 214 72% 42%;
+  }
+
+  .dark {
+    --background: 222 23% 8%;
+    --foreground: 210 20% 94%;
+    --card: 222 20% 11%;
+    --card-foreground: 210 20% 94%;
+    --popover: 222 20% 11%;
+    --popover-foreground: 210 20% 94%;
+    --primary: 207 78% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 18% 16%;
+    --secondary-foreground: 210 20% 85%;
+    --muted: 222 17% 15%;
+    --muted-foreground: 215 14% 62%;
+    --accent: 207 65% 18%;
+    --accent-foreground: 207 80% 74%;
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 55% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 82% 50%;
+    --warning-foreground: 0 0% 100%;
+    --border: 222 16% 20%;
+    --input: 222 16% 20%;
+    --ring: 207 78% 58%;
+    --sidebar-background: 222 25% 6%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 207 78% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 18% 13%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 222 18% 14%;
+    --sidebar-ring: 207 78% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    direction: rtl;
+    font-family: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .rtl {
+    direction: rtl;
+  }
+  .ltr {
+    direction: ltr;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .app-surface {
+    @apply bg-card border border-border/80 shadow-sm;
+  }
+  .soft-panel {
+    @apply bg-card/90 border border-border/70 shadow-sm backdrop-blur;
+  }
+  .status-workshop {
+    @apply bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300;
+  }
+  .status-inspection {
+    @apply bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300;
+  }
+  .status-waiting {
+    @apply bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300;
+  }
+  .status-repair {
+    @apply bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300;
+  }
+  .status-ready {
+    @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300;
+  }
+  .status-delivered {
+    @apply bg-slate-100 text-slate-600 dark:bg-slate-800/70 dark:text-slate-300;
+  }
+}
